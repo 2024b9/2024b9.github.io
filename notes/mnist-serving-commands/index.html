@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>常用命令记录 · 2024b9</title>
+  <link rel="icon" href="../../images/portrait.jpg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../icons.js" defer></script>
+  <script src="../../notes.js" defer></script>
+  <script src="../../life.js" defer></script>
+</head>
+<body data-root="../../" data-page="entry">
+  <a class="sr skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../notes/" aria-label="2024b9’s notes">
+        <img src="../../images/portrait.jpg" alt="" width="34" height="34">
+        2024b9
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../notes/" aria-current="page"><span data-icon="book"></span>Notes <span id="count">14</span></a>
+        <a href="../../about/"><span data-icon="person"></span>About</a>
+      </nav>
+      <button type="button" data-action="search" aria-label="Search notes" aria-keyshortcuts="/" aria-haspopup="dialog">
+        <span data-icon="search"></span><span class="placeholder">Search notes…</span><kbd>/</kbd>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="detail">
+      <a class="back" href="../"><span data-icon="arrow-left"></span>Back to notes</a>
+      <h1 lang="zh-CN">常用命令记录</h1>
+      <div class="meta"><time datetime="2021-04-19">April 19, 2021</time></div>
+      <div class="prose" lang="zh-CN">
+<h3 id="训练-mnist-模型">训练 MNIST 模型</h3>
+<pre><code class="language-bash">python mnist_saved_model.py --work_dir=/home/hadoop/workspace/dataset/mnist --training_iteration=10000 --model_version=20210419 /home/hadoop/workspace/tensorflow-serving/models
+
+/home/hadoop/workspace/dataset/mnist 数据集所在目录
+10000 迭代次数
+20210419 生成的模型版本
+/home/hadoop/workspace/tensorflow-serving/models 模型保存路径
+</code></pre>
+<h3 id="启动-tensorflow-serving-服务">启动 TensorFlow Serving 服务</h3>
+<pre><code class="language-bash">sudo docker run -p 8500:8500 --mount type=bind,source=/home/hadoop/workspace/tensorflow-serving/models,target=/models/mnist -e MODEL_NAME=mnist -t tensorflow/serving
+
+8500:8500 主机端口:容器端口映射
+type=bind,source=/home/hadoop/workspace/tensorflow-serving/models,target=/models/mnist 将主机 /home/hadoop/workspace/tensorflow-serving/models 目录挂在到容器 /models/mnist
+MODEL_NAME=mnist 设置环境变量 MODEL_NAME, tensorflow/serving 镜像依赖该变量查找模型文件
+tensorflow/serving 目标镜像
+</code></pre>
+<figure><a href="../../images/notes/tensorflow-serving-log.png" rel="noopener" target="_blank" title="Open full-size image"><img alt="TensorFlow Serving startup log" loading="lazy" width="1865" height="409" src="../../images/notes/tensorflow-serving-log.png"/></a></figure>
+<h3 id="测试-tensorflow-serving-服务">测试 TensorFlow Serving 服务</h3>
+<pre><code class="language-bash">python mnist_client.py  --num_tests=1000 --server=0.0.0.0:8500 --work_dir=/home/hadoop/workspace/dataset/mnist
+
+1000 测试的样本数
+0.0.0.0:8500 TensorFlow Serving 的地址
+home/hadoop/workspace/dataset/mnist 测试样本所在地址
+</code></pre>
+<figure><a href="../../images/notes/mnist-predictions.png" rel="noopener" target="_blank" title="Open full-size image"><img alt="MNIST prediction test results" loading="lazy" width="1863" height="209" src="../../images/notes/mnist-predictions.png"/></a></figure>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Search notes">
+    <div class="search-line">
+      <span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" aria-label="Search notes" placeholder="Search notes…" autofocus>
+      <button type="button" aria-label="Close search" data-icon="x"></button>
+    </div>
+    <div id="summary" role="status"></div>
+    <div id="hits"></div>
+  </dialog>
+</body>
+</html>

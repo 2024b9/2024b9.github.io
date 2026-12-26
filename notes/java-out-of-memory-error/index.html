@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>OutOfMemroyError异常 · 2024b9</title>
+  <link rel="icon" href="../../images/portrait.jpg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../icons.js" defer></script>
+  <script src="../../notes.js" defer></script>
+  <script src="../../life.js" defer></script>
+</head>
+<body data-root="../../" data-page="entry">
+  <a class="sr skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../notes/" aria-label="2024b9’s notes">
+        <img src="../../images/portrait.jpg" alt="" width="34" height="34">
+        2024b9
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../notes/" aria-current="page"><span data-icon="book"></span>Notes <span id="count">14</span></a>
+        <a href="../../about/"><span data-icon="person"></span>About</a>
+      </nav>
+      <button type="button" data-action="search" aria-label="Search notes" aria-keyshortcuts="/" aria-haspopup="dialog">
+        <span data-icon="search"></span><span class="placeholder">Search notes…</span><kbd>/</kbd>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="detail">
+      <a class="back" href="../"><span data-icon="arrow-left"></span>Back to notes</a>
+      <h1 lang="zh-CN">OutOfMemroyError异常</h1>
+      <div class="meta"><time datetime="2021-03-27">March 27, 2021</time></div>
+      <div class="prose" lang="zh-CN">
+<pre><code>public class RuntimeConstantPoolOOM {
+    public static void main(String[] args) {
+        String str1 = new StringBuilder("计算机").append("软件").toString();
+        System.out.println(str1.intern() == str1);
+        
+        String str2 = new StringBuilder("ja").append("va").toString();
+        System.out.println(str2.intern() == str2);
+    }
+}
+</code></pre>
+<p>在 JDK 8 中上述代码分别输出 <code>true</code>、<code>false</code>。原因是<code>intern()</code>方法在JDK 8中返回的是常量池中对于首次出现该实例在堆中实例的引用。对于 <code>str2</code>所引用的堆中的 <code>java</code>字符串，并非首次出现在堆中，所以二者并不相等。</p>
+<p>再来回顾一下方法区（Method Area）与Java堆一样，是各个线程共享的内存区域，它用于存储已被虚拟机加载的类型信息、常量、静态变量、即时编译器编译后的代码缓存等数据。在JDK 8中，完全废弃永久代的概念，改用JRockit、J9一样在本地内存中实现的元空间（Metaspace）来代替。在 JDK 7 之前由永久代来实现方法区，方法区的所有信息都在永久代中。在JDK 8中 类型信息被转移到 Metaspace，运行时常量池与静态变量被转移到Java Heap</p>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Search notes">
+    <div class="search-line">
+      <span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" aria-label="Search notes" placeholder="Search notes…" autofocus>
+      <button type="button" aria-label="Close search" data-icon="x"></button>
+    </div>
+    <div id="summary" role="status"></div>
+    <div id="hits"></div>
+  </dialog>
+</body>
+</html>

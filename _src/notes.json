@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ferry-for-noodles",
+    "date": "2026-11-15",
+    "title": "过江去吃一碗面",
+    "summary": "去同一家面馆，老顾画的路往右拐，我画的路往左拐。",
+    "photo": "images/notes/ferry-for-noodles/ferry-at-the-pier-thumb.jpg"
+  },
+  {
+    "id": "desk-by-the-window",
+    "date": "2026-07-26",
+    "title": "把书桌搬到窗边以后",
+    "summary": "搬完书桌的第三天，楼下有人喊，“三楼的，刚才这个球擦边没有？”",
+    "photo": "images/notes/desk-by-the-window/desk-by-the-window-thumb.jpg"
+  },
+  {
+    "id": "hadoop-configuration-xml",
+    "date": "2021-05-12",
+    "title": "Hadoop Configuration 加载 xml 格式字符串",
+    "summary": "用 ByteArrayInputStream 把 XML 字符串传给 Configuration.addResource()，读取 tensorflow.log.dir 的值。"
+  },
+  {
+    "id": "scala-programming",
+    "date": "2021-04-29",
+    "title": "Scala Programming",
+    "summary": "Scala 既是面向对象的，又是函数式的。每个值都是对象，每个操作都是方法调用。"
+  },
+  {
+    "id": "hadoop-3-2-2-setup",
+    "date": "2021-04-20",
+    "title": "Hadoop 3.2.2 记录",
+    "summary": "从创建用户、设置环境变量和 SSH 免密登录，到配置集群、格式化 NameNode 和启动服务。"
+  },
+  {
+    "id": "tensorflow-serving",
+    "date": "2021-04-20",
+    "title": "TensorFlow Serving 记录",
+    "summary": "用 Estimator API 导出模型时，如何通过 serving_input_receiver_fn 指定模型接收的 Tensor 类型？"
+  },
+  {
+    "id": "mnist-serving-commands",
+    "date": "2021-04-19",
+    "title": "常用命令记录",
+    "summary": "训练 MNIST 模型，启动 TensorFlow Serving 服务，再用客户端测试预测结果。",
+    "photo": "images/notes/tensorflow-serving-log.png"
+  },
+  {
+    "id": "spring-ioc-bean-management",
+    "date": "2021-04-18",
+    "title": "Spring Framework IOC容器 Bean管理",
+    "summary": "基于 XML 配置文件的 Bean 管理有三种基本注入方式，分别通过 Setter 方法、有参构造方法和 p 命名空间实现。"
+  },
+  {
+    "id": "jvm-garbage-collection",
+    "date": "2021-03-29",
+    "title": "垃圾回收器与内存分配策略",
+    "summary": "即使在可达性分析算法中判定为不可达的对象，也还处于“缓行”阶段。要真正宣告一个对象死亡，至少要经历两次标记过程。"
+  },
+  {
+    "id": "java-out-of-memory-error",
+    "date": "2021-03-27",
+    "title": "OutOfMemroyError异常",
+    "summary": "在 JDK 8 中，为什么两次调用 String.intern() 后，用 == 比较引用会得到不同的结果？",
+    "tag": "OutOfMemoryError"
+  },
+  {
+    "id": "distributed-machine-learning",
+    "date": "2021-03-21",
+    "title": "分布式机器学习调研",
+    "summary": "TensorFlow 的同步训练和异步训练有何不同？在多机训练下，数据集如何划分，不同的 worker 会不会用到相同的样本？"
+  },
+  {
+    "id": "java-memory-model",
+    "date": "2021-03-21",
+    "title": "Java内存模型",
+    "summary": "Java 内存模型如何屏蔽硬件和操作系统之间的差异，让程序在不同平台上获得一致的内存访问效果？"
+  },
+  {
+    "id": "context-switching",
+    "date": "2021-03-02",
+    "title": "上下文切换",
+    "summary": "即使是单核处理器也支持多线程执行代码，CPU通过给每个线程分配CPU时间片来实现这个机制。"
+  },
+  {
+    "id": "hello-gridea",
+    "date": "2018-12-12",
+    "title": "Hello Gridea",
+    "summary": "Gridea 一个静态博客写作客户端。你可以用它来记录你的生活、心情、知识、笔记、创意"
+  }
+]

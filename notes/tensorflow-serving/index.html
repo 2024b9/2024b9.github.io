@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>TensorFlow Serving 记录 · 2024b9</title>
+  <link rel="icon" href="../../images/portrait.jpg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../icons.js" defer></script>
+  <script src="../../notes.js" defer></script>
+  <script src="../../life.js" defer></script>
+</head>
+<body data-root="../../" data-page="entry">
+  <a class="sr skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../notes/" aria-label="2024b9’s notes">
+        <img src="../../images/portrait.jpg" alt="" width="34" height="34">
+        2024b9
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../notes/" aria-current="page"><span data-icon="book"></span>Notes <span id="count">14</span></a>
+        <a href="../../about/"><span data-icon="person"></span>About</a>
+      </nav>
+      <button type="button" data-action="search" aria-label="Search notes" aria-keyshortcuts="/" aria-haspopup="dialog">
+        <span data-icon="search"></span><span class="placeholder">Search notes…</span><kbd>/</kbd>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="detail">
+      <a class="back" href="../"><span data-icon="arrow-left"></span>Back to notes</a>
+      <h1 lang="zh-CN">TensorFlow Serving 记录</h1>
+      <div class="meta"><time datetime="2021-04-20">April 20, 2021</time></div>
+      <div class="prose" lang="zh-CN">
+<h2 id="模型保存">模型保存</h2>
+<p>我们主要使用 Estimator API 进行模型训练，在模型保存接口中</p>
+<pre><code class="language-python">def export_saved_model(self,
+                        export_dir_base,
+                        serving_input_receiver_fn,
+                        assets_extra=None,
+                        as_text=False,
+                        checkpoint_path=None,
+                        experimental_mode=ModeKeys.PREDICT):
+
+if not serving_input_receiver_fn:
+    raise ValueError('An input_receiver_fn must be defined.')
+
+input_receiver_fn_map = {experimental_mode: serving_input_receiver_fn}
+
+return self._export_all_saved_models(
+    export_dir_base,
+    input_receiver_fn_map,
+    assets_extra=assets_extra,
+    as_text=as_text,
+    checkpoint_path=checkpoint_path,
+    strip_default_attrs=True)
+</code></pre>
+<p>有一个关键参数 serving_input_receiver_fn，用来指定将来使用 TensorFlow Serving 时 输入的Tensor 类型</p>
+<h2 id="模型加载">模型加载</h2>
+<h2 id="模型预测">模型预测</h2>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Search notes">
+    <div class="search-line">
+      <span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" aria-label="Search notes" placeholder="Search notes…" autofocus>
+      <button type="button" aria-label="Close search" data-icon="x"></button>
+    </div>
+    <div id="summary" role="status"></div>
+    <div id="hits"></div>
+  </dialog>
+</body>
+</html>

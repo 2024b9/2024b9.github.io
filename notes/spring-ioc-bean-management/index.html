@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Spring Framework IOC容器 Bean管理 · 2024b9</title>
+  <link rel="icon" href="../../images/portrait.jpg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../icons.js" defer></script>
+  <script src="../../notes.js" defer></script>
+  <script src="../../life.js" defer></script>
+</head>
+<body data-root="../../" data-page="entry">
+  <a class="sr skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../notes/" aria-label="2024b9’s notes">
+        <img src="../../images/portrait.jpg" alt="" width="34" height="34">
+        2024b9
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../notes/" aria-current="page"><span data-icon="book"></span>Notes <span id="count">14</span></a>
+        <a href="../../about/"><span data-icon="person"></span>About</a>
+      </nav>
+      <button type="button" data-action="search" aria-label="Search notes" aria-keyshortcuts="/" aria-haspopup="dialog">
+        <span data-icon="search"></span><span class="placeholder">Search notes…</span><kbd>/</kbd>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="detail">
+      <a class="back" href="../"><span data-icon="arrow-left"></span>Back to notes</a>
+      <h1 lang="zh-CN">Spring Framework IOC容器 Bean管理</h1>
+      <div class="meta"><time datetime="2021-04-18">April 18, 2021</time></div>
+      <div class="prose" lang="zh-CN">
+<h2 id="利用xml进行bean管理">利用XML进行Bean管理</h2>
+<h3 id="基本注入">基本注入</h3>
+<p>基于 xml 配置文件的 Bean 管理有三种基本注入方式：基于 Setter 方法注入、基于有参构造方法注入、基于p命名空间注入</p>
+<pre><code class="language-xml">&lt;!--  通过Setter方法注入  --&gt;
+&lt;bean id="book1" class="com.company.po.Book"&gt;
+    &lt;property name="name"&gt;
+        &lt;value&gt;&lt;![CDATA[天龙八部]]&gt;&lt;/value&gt;
+    &lt;/property&gt;
+    &lt;property name="author" value="金庸"/&gt;
+&lt;/bean&gt;
+
+&lt;!--  通过有参构造方法注入  --&gt;
+&lt;bean id="order" class="com.company.po.Order"&gt;
+    &lt;constructor-arg name="name" value="电脑"/&gt;
+    &lt;constructor-arg name="address" value="中国"/&gt;
+&lt;/bean&gt;
+
+&lt;!--  通过p命名空间注入  --&gt;
+&lt;bean id="book2" class="com.company.po.Book" p:author="古龙" p:name="小鱼儿与花无缺"/&gt;
+</code></pre>
+<h3 id="内外部-bean-注入">内外部 Bean 注入</h3>
+<p>外部 Bean 的注入方式</p>
+<pre><code class="language-xml">&lt;!-- 外部bean --&gt;
+&lt;bean id="userService" class="com.company.service.UserService"&gt;
+    &lt;property name="userDao" ref="userDao"/&gt;
+&lt;/bean&gt;
+
+&lt;bean id="userDao" class="com.company.dao.UserDaoImpl"/&gt;
+</code></pre>
+<p>内部 Bean 的注入方式</p>
+<pre><code class="language-xml">&lt;bean id="emp" class="com.company.bean.Emp"&gt;
+    &lt;property name="name" value="张三"/&gt;
+    &lt;property name="gender" value="男"/&gt;
+
+    &lt;!-- 设置内部对象属性 --&gt;
+    &lt;property name="dept"&gt;
+        &lt;bean id="dept" class="com.company.bean.Dept"&gt;
+            &lt;property name="name" value="法律部"/&gt;
+        &lt;/bean&gt;
+    &lt;/property&gt;
+&lt;/bean&gt;
+</code></pre>
+<h3 id="集合属性注入">集合属性注入</h3>
+<pre><code class="language-xml">&lt;bean id="stu" class="com.company.bean.collections.Stu"&gt;
+    &lt;property name="courseArray"&gt;
+        &lt;array&gt;
+            &lt;value&gt;课程1&lt;/value&gt;
+            &lt;value&gt;课程2&lt;/value&gt;
+        &lt;/array&gt;
+    &lt;/property&gt;
+
+    &lt;property name="courseList"&gt;
+        &lt;list&gt;
+            &lt;value&gt;课程3&lt;/value&gt;
+            &lt;value&gt;课程4&lt;/value&gt;
+        &lt;/list&gt;
+    &lt;/property&gt;
+
+    &lt;property name="courseMap"&gt;
+        &lt;map&gt;
+            &lt;entry key="课程5" value="JAVA"/&gt;
+            &lt;entry key="课程6" value="MySQL"/&gt;
+        &lt;/map&gt;
+    &lt;/property&gt;
+
+    &lt;property name="courseSet"&gt;
+        &lt;set&gt;
+            &lt;value&gt;课程7&lt;/value&gt;
+            &lt;value&gt;课程8&lt;/value&gt;
+        &lt;/set&gt;
+    &lt;/property&gt;
+&lt;/bean&gt;
+</code></pre>
+<h3 id="factorybean">FactoryBean</h3>
+<p>除了普通 Bean之外，还有一种工厂Bean，又称 FactoryBean，返回的对象不是指定类的实例，而是该 FactoryBean的getObject方法返回的对象。</p>
+<ul>
+<li>普通 Bean：在配置文件中定义的Bean的类型就是返回类型</li>
+<li>工厂 Bean：在配置文件中定义的Bean的类型可以和返回类型不同</li>
+</ul>
+<p>创建自定义 FactoryBean 的方式</p>
+<ol>
+<li>第一步：创建类，让这个类作为工程Bean，实现接口 FactoryBean</li>
+<li>第二步：实现 getObject 方法，在实现的方法中定义返回到饿Bean类型</li>
+</ol>
+<pre><code class="language-java">public class MyBean implements FactoryBean&lt;Book&gt; {
+
+    // 返回定义的对象
+    @Override
+    public Book getObject() throws Exception {
+        Book book = new Book();
+        book.setAuthor("刘德华");
+        book.setName("JAVA核心技术");
+        return book;
+    }
+
+    @Override
+    public Class&lt;?&gt; getObjectType() {
+        return null;
+    }
+
+    @Override
+    public boolean isSingleton() {
+        return FactoryBean.super.isSingleton();
+    }
+}
+</code></pre>
+<p>关于 FactoryBean 的细节可参考 <a href="https://www.cnblogs.com/youzhibing/p/10528821.html">文章</a>，总结以下四点：</p>
+<ol>
+<li><strong>FactoryBean 是 BeanFactory 支持的、用来暴露Bean实例的接口，你可以通过实现接口里面的getObject() 方法来实例化比较复杂的对象</strong>；</li>
+<li>通过 bean name从 Spring 容器中获取 Bean实例时，首先会获取 bean name 直接关联的 Bean实例，如果 Bean实例不是 FactoryBean 类型，则直接返回 Bean实例，否则，调用 getObject() 方法返回；</li>
+<li>相比于普通 Bean，Spring中会多维护一个FactoryBean的实例，如果想获取FactoryBean实例对象，只需要在FactoryBean的 bean name 前加上 &amp;  符号即可。</li>
+</ol>
+<pre><code class="language-xml">&lt;bean id="myBean" class="com.company.factorybean.MyFactoryBean"/&gt;
+</code></pre>
+<pre><code class="language-java">@Test
+public void testFactoryBean() {
+    ApplicationContext context = new ClassPathXmlApplicationContext("bean5.xml");
+    Object book = context.getBean("&amp;myBean");
+    System.out.println(book);
+}
+</code></pre>
+<h3 id="bean-作用域">Bean 作用域</h3>
+<ol>
+<li>默认情况是单实例对象，也就是 Singleton 的</li>
+<li>利用 scope 属性可以配置Bean为单实例还是多实例，singleton 和 prototype</li>
+</ol>
+<pre><code class="language-java">@Test
+public void testNamespace() {
+    ApplicationContext context = new ClassPathXmlApplicationContext("bean1.xml");
+    Order order1 = context.getBean("order", Order.class);
+    Order order2 = context.getBean("order", Order.class);
+    System.out.println(order1);
+    System.out.println(order2);
+}
+</code></pre>
+<p>singleton 和 prototype 区别：singleton的实例化在加载配置文件时候完成，prototype则是在getBean的时候才会创建，也就是创建的时机不一样。</p>
+<h3 id="bean-的生命周期">Bean 的生命周期</h3>
+<ol>
+<li>通过无参数构造器创建Bean实例</li>
+<li>为Bean的属性设置值和其他Bean的引用</li>
+<li>把Bean的实例传递给Bean后置处理器的方法 postProcessBeforeInitialization</li>
+<li>调用Bean的初始化方法 — 需要配置 init-method</li>
+<li>把Bean的实例传递给Bean后置处理器的方法 postProcessAfterInitialization</li>
+<li>使用Bean</li>
+<li>当容器关闭，调用Bean的销毁方法 — 需要配置 destroy-method</li>
+</ol>
+<pre><code class="language-xml">&lt;bean id="dept" class="com.company.bean.Dept" init-method="initMethod" destroy-method="destroyMethod"&gt;
+    &lt;property name="name" value="法务部"/&gt;
+&lt;/bean&gt;
+
+&lt;!--  配置后置处理器，将会对当前配置文件中的所有Bean都添加后置处理器  --&gt;
+&lt;bean id="myPostBean" class="com.company.bean.MyPostBean"/&gt;
+</code></pre>
+<pre><code class="language-java">public class Dept {
+    private String name;
+
+    public Dept() { System.out.println("第一步：无参数构造方法"); }
+
+    public void setName(String name) {
+        this.name = name;
+        System.out.println("第二步：Set方法设置属性");
+    }
+
+    public void initMethod() { System.out.println("第四步：初始化方法"); }
+    public void destroyMethod() { System.out.println("第七步：销毁方法"); }
+}
+</code></pre>
+<pre><code class="language-java">@Test
+public void testDept() {
+    ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("bean6.xml");
+    Dept dept = context.getBean("dept", Dept.class);
+    System.out.println("第六步：使用对象");
+    context.close();
+}
+</code></pre>
+<p>最后输出结果：</p>
+<pre><code class="language-bash">第一步：无参数构造方法
+第二步：Set方法设置属性
+第三步：在初始化之前执行的方法
+第四步：初始化方法
+第五步：在初始化之前执行的方法
+第六步：使用对象
+第七步：销毁方法
+</code></pre>
+<h3 id="基于xml自动装配">基于XML自动装配</h3>
+<p>根据指定的装配规则（属性名称或者属性类型），Spring自动将匹配的属性值进行注入<br/>
+Bean 标签属性autowire，包含两种方式：byName、byType</p>
+<h3 id="外部属性文件">外部属性文件</h3>
+<p>例如把数据库相关配置放在外部文件中</p>
+<pre><code class="language-java">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context  http://www.springframework.org/schema/context/spring-context.xsd"&gt;
+
+    &lt;bean id="dataSource1" class="com.alibaba.druid.pool.DruidDataSource"&gt;
+        &lt;property name="driverClassName" value="${jdbc.driverClass}"/&gt;
+        &lt;property name="url" value="${jdbc.url}"/&gt;
+        &lt;property name="username" value="${jdbc.username}"/&gt;
+        &lt;property name="password" value="${jdbc.password}"/&gt;
+    &lt;/bean&gt;
+
+    &lt;context:property-placeholder location="classpath:jdbc.properties"/&gt;
+
+&lt;/beans&gt;
+</code></pre>
+<h2 id="基于注解进行bean管理">基于注解进行Bean管理</h2>
+<p>注解的格式 @注解名称(属性名称=属性值)，可以简化配置</p>
+<h3 id="基于注解创建对象">基于注解创建对象</h3>
+<ol>
+<li>@Component</li>
+<li>@Service</li>
+<li>@Controller</li>
+<li>@Repository<br/>
+以上四个注解功能是一样的</li>
+</ol>
+<h3 id="基于注解方式属性注入">基于注解方式属性注入</h3>
+<ol>
+<li>@Autowired：把对象根据属性类型</li>
+<li>@Qualifier：把对象根据属性名称</li>
+<li>@Resource：把对象根据属性类型或名称进行注入</li>
+<li>@Value：注入普通类型属性</li>
+</ol>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Search notes">
+    <div class="search-line">
+      <span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" aria-label="Search notes" placeholder="Search notes…" autofocus>
+      <button type="button" aria-label="Close search" data-icon="x"></button>
+    </div>
+    <div id="summary" role="status"></div>
+    <div id="hits"></div>
+  </dialog>
+</body>
+</html>

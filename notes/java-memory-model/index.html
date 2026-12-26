@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Java内存模型 · 2024b9</title>
+  <link rel="icon" href="../../images/portrait.jpg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../icons.js" defer></script>
+  <script src="../../notes.js" defer></script>
+  <script src="../../life.js" defer></script>
+</head>
+<body data-root="../../" data-page="entry">
+  <a class="sr skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../notes/" aria-label="2024b9’s notes">
+        <img src="../../images/portrait.jpg" alt="" width="34" height="34">
+        2024b9
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../notes/" aria-current="page"><span data-icon="book"></span>Notes <span id="count">14</span></a>
+        <a href="../../about/"><span data-icon="person"></span>About</a>
+      </nav>
+      <button type="button" data-action="search" aria-label="Search notes" aria-keyshortcuts="/" aria-haspopup="dialog">
+        <span data-icon="search"></span><span class="placeholder">Search notes…</span><kbd>/</kbd>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="detail">
+      <a class="back" href="../"><span data-icon="arrow-left"></span>Back to notes</a>
+      <h1 lang="zh-CN">Java内存模型</h1>
+      <div class="meta"><time datetime="2021-03-21">March 21, 2021</time></div>
+      <div class="prose" lang="zh-CN">
+<p>《Java虚拟机规范》中曾试图定义一种“Java内存模型”（Java Memory Model）来屏蔽各种硬件和操作系统的内存访问差异，以实现让Java程序在各种平台下都能达到一致的内存访问效果。在此之前，主流程序语言（如C和C++等）直接使用物理硬件和操作系统的内存模型，而在另外一套平台上并发访问却经常出错，所以在某些场景下必须针对不同的平台来编写程序。</p>
+<p>定义Java内存模型并非一件容易的事情，这个模型必须定义得足够严谨，才能让Java的并发访问操作不会产生歧义；但是也必须定义得足够宽松，使得虚拟机的实现能够有足够的自由空间去利用硬件的各种特性（寄存器、高速缓存和指令集中某些特有的指令）来获取更好的执行速度。经过长时间的验证和修补，直至JDK 5发布后，Java内存模型才终于成熟。</p>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Search notes">
+    <div class="search-line">
+      <span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" aria-label="Search notes" placeholder="Search notes…" autofocus>
+      <button type="button" aria-label="Close search" data-icon="x"></button>
+    </div>
+    <div id="summary" role="status"></div>
+    <div id="hits"></div>
+  </dialog>
+</body>
+</html>

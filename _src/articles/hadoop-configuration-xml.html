@@ -1,0 +1,14 @@
+<pre><code class="language-java">        String s =  "&lt;?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?&gt;" +
+                "&lt;configuration&gt;\n" +
+                "&lt;property&gt;" +
+                "&lt;name&gt;tensorflow.log.dir&lt;/name&gt;" +
+                "&lt;value&gt;hdfs://data/log/dir&lt;/value&gt;" +
+                "&lt;source&gt;tf.xml&lt;/source&gt;" +
+                "&lt;/property&gt;\n" +
+                "&lt;/configuration&gt;";
+
+        Configuration configuration = new Configuration(false);
+        InputStream inputStream = new ByteArrayInputStream(s.getBytes(StandardCharsets.UTF_8));
+        configuration.addResource(inputStream);
+        System.out.println(configuration.get("tensorflow.log.dir"));;
+</code></pre>
